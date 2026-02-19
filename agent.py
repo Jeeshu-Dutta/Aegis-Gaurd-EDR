@@ -12,6 +12,9 @@ from config.config import AGENT_NAME,LOG_FILE,MONITOR_PATHS
 from core.logger import setup_logger, log_alert, log_info
 setup_logger() #calls the logger fuction and initializes logging infra
 
+from core.rules_updater import initialize_rules
+initialize_rules() #updates the rules repository or downloads it (if doesnt exists)
+
 from detection.yara_engine import initialize_yara, scan_file #initializes yara rules and fuction that scans files against the signature rules
 initialize_yara() #calls yara to intialize rules
 

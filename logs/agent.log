@@ -766,3 +766,27 @@
 2026-02-19 04:41:22,066 | INFO | Skipped invalid rule: gen_webshells_ext_vars.yar | Reason: rules/signature-base/yara/gen_webshells_ext_vars.yar(97): undefined identifier "filepath"
 2026-02-19 04:41:22,196 | INFO | Skipped invalid rule: gen_susp_obfuscation.yar | Reason: rules/signature-base/yara/gen_susp_obfuscation.yar(57): undefined identifier "filepath"
 2026-02-19 04:41:22,212 | INFO | Skipped invalid rule: general_cloaking.yar | Reason: rules/signature-base/yara/general_cloaking.yar(63): undefined identifier "filepath"
+2026-02-19 05:16:43,125 | INFO | Guard Sentinel initialized.
+2026-02-19 05:16:43,128 | INFO | Updating signature-base rules...
+2026-02-19 05:16:44,141 | INFO | Signature-base successfully updated.
+2026-02-19 05:16:44,297 | INFO | Skipped invalid rule: gen_mal_3cx_compromise_mar23.yar | Reason: rules/signature-base/yara/gen_mal_3cx_compromise_mar23.yar(367): undefined identifier "extension"
+2026-02-19 05:16:44,436 | INFO | Skipped invalid rule: configured_vulns_ext_vars.yar | Reason: rules/signature-base/yara/configured_vulns_ext_vars.yar(217): undefined identifier "filepath"
+2026-02-19 05:16:44,744 | INFO | Skipped invalid rule: thor_inverse_matches.yar | Reason: rules/signature-base/yara/thor_inverse_matches.yar(578): undefined identifier "filepath"
+2026-02-19 05:16:45,106 | INFO | Skipped invalid rule: yara_mixed_ext_vars.yar | Reason: rules/signature-base/yara/yara_mixed_ext_vars.yar(587): undefined identifier "filename"
+2026-02-19 05:16:45,525 | INFO | Skipped invalid rule: gen_vcruntime140_dll_sideloading.yar | Reason: rules/signature-base/yara/gen_vcruntime140_dll_sideloading.yar(12): undefined identifier "filename"
+2026-02-19 05:16:45,861 | INFO | Skipped invalid rule: yara-rules_vuln_drivers_strict_renamed.yar | Reason: rules/signature-base/yara/yara-rules_vuln_drivers_strict_renamed.yar(11991): undefined identifier "filename"
+2026-02-19 05:16:46,009 | INFO | Skipped invalid rule: expl_connectwise_screenconnect_vuln_feb24.yar | Reason: rules/signature-base/yara/expl_connectwise_screenconnect_vuln_feb24.yar(327): undefined identifier "filepath"
+2026-02-19 05:16:46,655 | INFO | Skipped invalid rule: gen_webshells_ext_vars.yar | Reason: rules/signature-base/yara/gen_webshells_ext_vars.yar(97): undefined identifier "filepath"
+2026-02-19 05:16:46,728 | INFO | Skipped invalid rule: gen_susp_obfuscation.yar | Reason: rules/signature-base/yara/gen_susp_obfuscation.yar(57): undefined identifier "filepath"
+2026-02-19 05:16:46,742 | INFO | Skipped invalid rule: general_cloaking.yar | Reason: rules/signature-base/yara/general_cloaking.yar(63): undefined identifier "filepath"
+2026-02-19 05:16:46,920 | INFO | Skipped invalid rule: gen_fake_amsi_dll.yar | Reason: rules/signature-base/yara/gen_fake_amsi_dll.yar(60): undefined identifier "filename"
+2026-02-19 05:16:46,995 | INFO | Skipped invalid rule: generic_anomalies.yar | Reason: rules/signature-base/yara/generic_anomalies.yar(523): undefined identifier "extension"
+2026-02-19 05:16:47,032 | INFO | Skipped invalid rule: expl_citrix_netscaler_adc_exploitation_cve_2023_3519.yar | Reason: rules/signature-base/yara/expl_citrix_netscaler_adc_exploitation_cve_2023_3519.yar(21): undefined identifier "filepath"
+2026-02-19 05:16:47,821 | INFO | Loaded 726 YARA rules successfully.
+2026-02-19 05:16:47,826 | INFO | Skipped 13 incompatible rules.
+2026-02-19 05:16:47,834 | INFO | Baseline scan started.
+2026-02-19 05:16:47,894 | WARNING | BASELINE DETECTION: /home/xenor/Downloads/eicar.txt | Rule: SUSP_Just_EICAR
+2026-02-19 05:16:47,976 | WARNING | BASELINE DETECTION: /home/xenor/Downloads/malware_samples/mirai_malware | Rule: MAL_ARM_LNX_Mirai_Mar13_2022
+2026-02-19 05:17:14,073 | WARNING | BASELINE DETECTION: /home/xenor/Downloads/malware_samples/theZoo/malware/Binaries/Linux.Mirai.B/03254e6240c35f7d787ca5175ffc36818185e62bdfc4d88d5b342451a747156d | Rule: MAL_ARM_LNX_Mirai_Mar13_2022
+2026-02-19 05:17:14,087 | WARNING | BASELINE DETECTION: /home/xenor/Downloads/malware_samples/theZoo/malware/Binaries/Linux.Mirai.B/f60b29cfb7eab3aeb391f46e94d4d8efadde5498583a2f5c71bd8212d8ae92da | Rule: MAL_ARM_LNX_Mirai_Mar13_2022
+2026-02-19 05:17:15,264 | WARNING | BASELINE DETECTION: /home/xenor/Downloads/malware_samples/theZoo/malware/Binaries/ZeusBankingVersion_26Nov2013/ZeusBankingVersion_26Nov2013.zip | Rule: SUSP_Archive_Phishing_Attachment_Characteristics_Jun22_1
