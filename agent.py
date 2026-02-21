@@ -3,6 +3,7 @@ import logging
 import os
 import time #keeps the agent alive and timely patrolling
 from datetime import datetime #timestamping in logs
+import threading #parallel execution
 
 from watchdog.observers import Observer #watches filesystem
 from watchdog.events import FileSystemEventHandler #handles file creating events
@@ -21,6 +22,10 @@ initialize_yara() #calls yara to intialize rules
 from detection.baseline_scanner import run_baseline_scan
 run_baseline_scan() #runs a scan on agent stratup to ensure there are no malwares to begin with
 
+from detection.execution_scanner import monitor_execution
+execution_thread = threading.Thread(target=monitor_execution, daemon=True)
+execution_thread.start()
+
 
 
 # =========================
@@ -38,7 +43,7 @@ class SentinelHandler(FileSystemEventHandler):
 
         log_info(f"New file detected: {file_path}")
 
-        print(f"[DETECTED] {file_path}")
+        print(f"[FILE DETECTED] {file_path}")
 
         matches= scan_file(file_path)
         if matches:
