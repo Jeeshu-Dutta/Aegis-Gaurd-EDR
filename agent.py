@@ -26,8 +26,6 @@ from detection.execution_scanner import monitor_execution
 execution_thread = threading.Thread(target=monitor_execution, daemon=True)
 execution_thread.start()
 
-
-
 # =========================
 # FILE EVENT HANDLER
 # =========================
@@ -43,7 +41,7 @@ class SentinelHandler(FileSystemEventHandler):
 
         log_info(f"New file detected: {file_path}")
 
-        print(f"[FILE DETECTED] {file_path}")
+        #print(f"[FILE DETECTED] {file_path}")
 
         matches= scan_file(file_path)
         if matches:
@@ -53,6 +51,47 @@ class SentinelHandler(FileSystemEventHandler):
             log_alert(alert_msg)
 
             print(f"[ALERT] {alert_msg}")
+            os.remove(file_path)
+            print(f"[POTENTIAL MALWARE {file_path} has been neutralized]")
+            log_alert(f"[POTENTIAL MALWARE {file_path} has been neutralized]")
+
+    def on_moved(self, event):
+
+        if event.is_directory:
+            return
+
+        file_path = event.dest_path
+
+        log_info(f"File moved/renamed: {file_path}")
+
+        matches = scan_file(file_path)
+
+        if matches:
+            alert_msg = f"MALWARE DETECTED: {file_path} | Rule: {matches[0].rule}"
+            log_alert(alert_msg)
+            print(f"[ALERT] {alert_msg}")
+            os.remove(file_path)
+            print(f"[POTENTIAL MALWARE {file_path} has been neutralized]")
+            log_alert(f"[POTENTIAL MALWARE {file_path} has been neutralized]")
+
+
+    def on_modified(self, event):
+
+        if event.is_directory:
+            return
+
+        file_path = event.src_path
+
+        matches = scan_file(file_path)
+
+        if matches:
+            alert_msg = f"MALWARE DETECTED: {file_path} | Rule: {matches[0].rule}"
+            log_alert(alert_msg)
+            print(f"[ALERT] {alert_msg}")
+            os.remove(file_path)
+            print(f"[POTENTIAL MALWARE {file_path} has been neutralized]")
+            log_alert(f"[POTENTIAL MALWARE {file_path} has been neutralized]")
+
 
 
 # =========================

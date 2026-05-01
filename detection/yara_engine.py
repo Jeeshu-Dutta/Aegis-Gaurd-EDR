@@ -1,14 +1,68 @@
 import os
 import yara
+import subprocess
 
 from core.logger import log_info, log_alert
 
 RULES_DIR = "rules"
+REPO_TRACK_FILE = os.path.join(RULES_DIR, "yara_repositories.txt")
+
+
+def repo_exists(repo_url):
+    """
+    Check if repo already exists in tracking file
+    """
+    if not os.path.exists(REPO_TRACK_FILE):
+        return False
+
+    with open(REPO_TRACK_FILE, "r") as f:
+        repos = [line.strip() for line in f.readlines()]
+
+    return repo_url in repos
+
+
+def save_repo(repo_url):
+    """
+    Save repo URL to tracking file
+    """
+    with open(REPO_TRACK_FILE, "a") as f:
+        f.write(repo_url + "\n")
+
+
+def clone_repo(repo_url):
+    """
+    Clone repo into rules directory
+    """
+    try:
+        subprocess.run(
+            ["git", "clone", repo_url],
+            cwd=RULES_DIR,
+            check=True
+        )
+        print(f"[+] Successfully cloned: {repo_url}")
+        return True
+
+    except subprocess.CalledProcessError:
+        print(f"[!] Failed to clone: {repo_url}")
+        return False
 
 yara_rules = None
 
 
 def initialize_yara():
+
+    preference = input("Do you want to download another git repository for yara rules ? y/n ")
+    if(preference=="y"):
+        repository_link = input("Please enter the repository HTTPS link here: ").strip().lower()
+        if repo_exists(repository_link):
+            print("[!] Repository already exists. Skipping clone.")
+
+        else:
+            success = clone_repo(repository_link)
+
+            if success:
+                save_repo(repository_link)
+                print("[+] Repository added to tracking list.")
 
     global yara_rules
 

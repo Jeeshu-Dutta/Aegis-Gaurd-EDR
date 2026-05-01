@@ -2,7 +2,7 @@
 # CONFIGURATION
 # =========================
 
-AGENT_NAME = "Guard Sentinel"
+AGENT_NAME = "AegisGaurd"
 
 LOG_FILE = "logs/agent.log"
 

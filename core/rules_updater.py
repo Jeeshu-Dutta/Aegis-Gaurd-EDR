@@ -10,6 +10,8 @@ RULES_REPO_URL = "https://github.com/Neo23x0/signature-base.git"
 RULES_DIR = "rules"
 SIGNATURE_BASE_DIR = os.path.join(RULES_DIR, "signature-base")
 
+REPO_TRACK_FILE = os.path.join(RULES_DIR, "yara_repositories.txt")
+
 
 def run_command(command, cwd=None):
     """
@@ -82,5 +84,8 @@ def initialize_rules():
 
     if not os.path.exists(SIGNATURE_BASE_DIR):
         clone_rules()
+        with open(REPO_TRACK_FILE, "a") as f:
+            f.write(RULES_REPO_URL + "\n")
+
     else:
         update_rules()
